@@ -1,0 +1,75 @@
+{
+  "name": "@ifulxploit/sync-crdt",
+  "version": "0.0.0-development",
+  "description": "Developer-friendly CRDT synchronization library for collaborative applications",
+  "keywords": [
+    "crdt",
+    "realtime",
+    "collaboration",
+    "sync",
+    "websocket",
+    "yjs"
+  ],
+  "homepage": "https://github.com/ifulxploit/sync-crdt#readme",
+  "license": "MIT",
+  "author": "IfulXploit <ifulxploit@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.cjs.js",
+  "module": "./dist/index.esm.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "import": "./dist/hooks/react.esm.js",
+      "require": "./dist/hooks/react.cjs.js",
+      "types": "./dist/hooks/react.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/hooks/react.ts --format esm,cjs --dts --clean --sourcemap",
+    "dev": "tsup src/index.ts src/hooks/react.ts --format esm,cjs --dts --watch",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build",
+    "semantic-release": "semantic-release"
+  },
+  "peerDependencies": {
+    "yjs": "^13.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "@vitest/coverage-v8": "^0.34.6",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.1",
+    "tsup": "^7.2.0",
+    "typescript": "^5.9.2",
+    "vitest": "^0.34.6",
+    "yjs": "^13.6.27"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "y-indexeddb": "^9.0.12",
+    "y-websocket": "^3.0.0"
+  }
+}
